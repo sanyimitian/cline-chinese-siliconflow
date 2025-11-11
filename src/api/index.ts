@@ -34,6 +34,7 @@ import { Mode } from "@shared/storage/types"
 import { HuggingFaceHandler } from "./providers/huggingface"
 import { HuaweiCloudMaaSHandler } from "./providers/huawei-cloud-maas"
 import { BasetenHandler } from "./providers/baseten"
+import { SiliconFlowHandler } from "./providers/siliconflow"
 
 export interface ApiHandler {
 	createMessage(systemPrompt: string, messages: Anthropic.Messages.MessageParam[]): ApiStream
@@ -258,6 +259,15 @@ function createHandlerForProvider(
 				shengSuanYunModelId: mode === "plan" ? options.planModeShengSuanYunModelId : options.actModeShengSuanYunModelId,
 				shengSuanYunModelInfo:
 					mode === "plan" ? options.planModeShengSuanYunModelInfo : options.actModeShengSuanYunModelInfo,
+			})
+		case "siliconflow":
+			return new SiliconFlowHandler({
+				siliconFlowApiKey: options.siliconFlowApiKey,
+				siliconFlowBaseUrl: options.siliconFlowBaseUrl,
+				siliconFlowModelId: mode === "plan" ? options.planModeSiliconFlowModelId : options.actModeSiliconFlowModelId,
+				siliconFlowModelInfo:
+					mode === "plan" ? options.planModeSiliconFlowModelInfo : options.actModeSiliconFlowModelInfo,
+				reasoningEffort: mode === "plan" ? options.planModeReasoningEffort : options.actModeReasoningEffort,
 			})
 		case "cerebras":
 			return new CerebrasHandler({

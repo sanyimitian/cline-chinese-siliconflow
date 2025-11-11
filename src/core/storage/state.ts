@@ -194,6 +194,8 @@ export async function getAllExtensionState(context: vscode.ExtensionContext) {
 		sapAiResourceGroup,
 		claudeCodePath,
 		huaweiCloudMaasApiKey,
+		siliconFlowApiKey,
+		siliconFlowBaseUrl,
 	] = await Promise.all([
 		getGlobalState(context, "isNewUser") as Promise<boolean | undefined>,
 		getGlobalState(context, "welcomeViewCompleted") as Promise<boolean | undefined>,
@@ -277,6 +279,8 @@ export async function getAllExtensionState(context: vscode.ExtensionContext) {
 		getGlobalState(context, "sapAiResourceGroup") as Promise<string | undefined>,
 		getGlobalState(context, "claudeCodePath") as Promise<string | undefined>,
 		getSecret(context, "huaweiCloudMaasApiKey") as Promise<string | undefined>,
+		getSecret(context, "siliconFlowApiKey") as Promise<string | undefined>,
+		getGlobalState(context, "siliconFlowBaseUrl") as Promise<string | undefined>,
 	])
 
 	const [localClineRulesToggles, localWindsurfRulesToggles, localCursorRulesToggles, localWorkflowToggles] = await Promise.all([
@@ -320,6 +324,8 @@ export async function getAllExtensionState(context: vscode.ExtensionContext) {
 		planModeHuggingFaceModelInfo,
 		planModeShengSuanYunModelId,
 		planModeShengSuanYunModelInfo,
+		planModeSiliconFlowModelId,
+		planModeSiliconFlowModelInfo,
 		planModeHuaweiCloudMaasModelId,
 		planModeHuaweiCloudMaasModelInfo,
 		// Act mode configurations
@@ -351,6 +357,8 @@ export async function getAllExtensionState(context: vscode.ExtensionContext) {
 		actModeHuggingFaceModelInfo,
 		actModeShengSuanYunModelId,
 		actModeShengSuanYunModelInfo,
+		actModeSiliconFlowModelId,
+		actModeSiliconFlowModelInfo,
 		actModeHuaweiCloudMaasModelId,
 		actModeHuaweiCloudMaasModelInfo,
 	] = await Promise.all([
@@ -387,6 +395,8 @@ export async function getAllExtensionState(context: vscode.ExtensionContext) {
 		getGlobalState(context, "planModeHuggingFaceModelInfo") as Promise<ModelInfo | undefined>,
 		getGlobalState(context, "planModeShengSuanYunModelId") as Promise<string | undefined>,
 		getGlobalState(context, "planModeShengSuanYunModelInfo") as Promise<ShengSuanYunModelInfo | undefined>,
+		getGlobalState(context, "planModeSiliconFlowModelId") as Promise<string | undefined>,
+		getGlobalState(context, "planModeSiliconFlowModelInfo") as Promise<ModelInfo | undefined>,
 		getGlobalState(context, "planModeHuaweiCloudMaasModelId") as Promise<string | undefined>,
 		getGlobalState(context, "planModeHuaweiCloudMaasModelInfo") as Promise<ModelInfo | undefined>,
 		// Act mode configurations
@@ -418,6 +428,8 @@ export async function getAllExtensionState(context: vscode.ExtensionContext) {
 		getGlobalState(context, "actModeHuggingFaceModelInfo") as Promise<ModelInfo | undefined>,
 		getGlobalState(context, "actModeShengSuanYunModelId") as Promise<string | undefined>,
 		getGlobalState(context, "actModeShengSuanYunModelInfo") as Promise<ShengSuanYunModelInfo | undefined>,
+		getGlobalState(context, "actModeSiliconFlowModelId") as Promise<string | undefined>,
+		getGlobalState(context, "actModeSiliconFlowModelInfo") as Promise<ModelInfo | undefined>,
 		getGlobalState(context, "actModeHuaweiCloudMaasModelId") as Promise<string | undefined>,
 		getGlobalState(context, "actModeHuaweiCloudMaasModelInfo") as Promise<ModelInfo | undefined>,
 	])
@@ -516,6 +528,8 @@ export async function getAllExtensionState(context: vscode.ExtensionContext) {
 			requestTimeoutMs,
 			shengSuanYunApiKey,
 			shengSuanYunToken,
+			siliconFlowApiKey,
+			siliconFlowBaseUrl,
 			sapAiCoreClientId,
 			sapAiCoreClientSecret,
 			sapAiCoreBaseUrl,
@@ -552,6 +566,8 @@ export async function getAllExtensionState(context: vscode.ExtensionContext) {
 			planModeHuggingFaceModelInfo,
 			planModeShengSuanYunModelId,
 			planModeShengSuanYunModelInfo,
+			planModeSiliconFlowModelId,
+			planModeSiliconFlowModelInfo,
 
 			planModeHuaweiCloudMaasModelId,
 			planModeHuaweiCloudMaasModelInfo,
@@ -584,6 +600,8 @@ export async function getAllExtensionState(context: vscode.ExtensionContext) {
 			actModeHuggingFaceModelInfo,
 			actModeShengSuanYunModelId,
 			actModeShengSuanYunModelInfo,
+			actModeSiliconFlowModelId,
+			actModeSiliconFlowModelInfo,
 			actModeHuaweiCloudMaasModelId,
 			actModeHuaweiCloudMaasModelInfo,
 		},
@@ -658,6 +676,7 @@ export async function resetGlobalState(controller: Controller) {
 		"moonshotApiKey",
 		"nebiusApiKey",
 		"huggingFaceApiKey",
+		"siliconFlowApiKey",
 		"huaweiCloudMaasApiKey",
 	]
 	await Promise.all(secretKeys.map((key) => storeSecret(context, key, undefined)))

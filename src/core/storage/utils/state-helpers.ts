@@ -27,6 +27,7 @@ export async function readStateFromDisk(context: ExtensionContext) {
 	const vertexProjectId = context.globalState.get("vertexProjectId") as string | undefined
 	const vertexRegion = context.globalState.get("vertexRegion") as string | undefined
 	const openAiBaseUrl = context.globalState.get("openAiBaseUrl") as string | undefined
+	const siliconFlowBaseUrl = context.globalState.get("siliconFlowBaseUrl") as string | undefined
 	const requestyBaseUrl = context.globalState.get("requestyBaseUrl") as string | undefined
 	const openAiHeaders = context.globalState.get("openAiHeaders") as Record<string, string> | undefined
 	const ollamaBaseUrl = context.globalState.get("ollamaBaseUrl") as string | undefined
@@ -103,6 +104,7 @@ export async function readStateFromDisk(context: ExtensionContext) {
 		basetenApiKey,
 		ollamaApiKey,
 		shengSuanYunApiKey,
+		siliconFlowApiKey,
 	] = await Promise.all([
 		context.secrets.get("apiKey") as Promise<string | undefined>,
 		context.secrets.get("openRouterApiKey") as Promise<string | undefined>,
@@ -136,6 +138,7 @@ export async function readStateFromDisk(context: ExtensionContext) {
 		context.secrets.get("basetenApiKey") as Promise<string | undefined>,
 		context.secrets.get("ollamaApiKey") as Promise<string | undefined>,
 		context.secrets.get("shengSuanYunApiKey") as Promise<string | undefined>,
+		context.secrets.get("siliconFlowApiKey") as Promise<string | undefined>,
 	])
 
 	const localClineRulesToggles = context.workspaceState.get("localClineRulesToggles") as ClineRulesToggles | undefined
@@ -179,6 +182,8 @@ export async function readStateFromDisk(context: ExtensionContext) {
 	const planModeHuaweiCloudMaasModelInfo = context.globalState.get("planModeHuaweiCloudMaasModelInfo") as ModelInfo | undefined
 	const planModeBasetenModelId = context.globalState.get("planModeBasetenModelId") as string | undefined
 	const planModeBasetenModelInfo = context.globalState.get("planModeBasetenModelInfo") as ModelInfo | undefined
+	const planModeSiliconFlowModelId = context.globalState.get("planModeSiliconFlowModelId") as string | undefined
+	const planModeSiliconFlowModelInfo = context.globalState.get("planModeSiliconFlowModelInfo") as ModelInfo | undefined
 	// Act mode configurations
 	const actModeApiProvider = context.globalState.get("actModeApiProvider") as ApiProvider | undefined
 	const actModeApiModelId = context.globalState.get("actModeApiModelId") as string | undefined
@@ -212,6 +217,8 @@ export async function readStateFromDisk(context: ExtensionContext) {
 	const actModeHuaweiCloudMaasModelInfo = context.globalState.get("actModeHuaweiCloudMaasModelInfo") as ModelInfo | undefined
 	const actModeBasetenModelId = context.globalState.get("actModeBasetenModelId") as string | undefined
 	const actModeBasetenModelInfo = context.globalState.get("actModeBasetenModelInfo") as ModelInfo | undefined
+	const actModeSiliconFlowModelId = context.globalState.get("actModeSiliconFlowModelId") as string | undefined
+	const actModeSiliconFlowModelInfo = context.globalState.get("actModeSiliconFlowModelInfo") as ModelInfo | undefined
 
 	let apiProvider: ApiProvider
 	if (planModeApiProvider) {
@@ -264,6 +271,7 @@ export async function readStateFromDisk(context: ExtensionContext) {
 			vertexProjectId,
 			vertexRegion,
 			openAiBaseUrl,
+			siliconFlowBaseUrl,
 			requestyBaseUrl,
 			openAiApiKey,
 			openAiHeaders: openAiHeaders || {},
@@ -310,6 +318,7 @@ export async function readStateFromDisk(context: ExtensionContext) {
 			basetenApiKey,
 			ollamaApiKey,
 			shengSuanYunApiKey,
+			siliconFlowApiKey,
 			// Plan mode configurations
 			planModeApiProvider: planModeApiProvider || apiProvider,
 			planModeApiModelId,
@@ -339,6 +348,8 @@ export async function readStateFromDisk(context: ExtensionContext) {
 			planModeHuaweiCloudMaasModelInfo,
 			planModeBasetenModelId,
 			planModeBasetenModelInfo,
+			planModeSiliconFlowModelId,
+			planModeSiliconFlowModelInfo,
 			// Act mode configurations
 			actModeApiProvider: actModeApiProvider || apiProvider,
 			actModeApiModelId,
@@ -368,6 +379,8 @@ export async function readStateFromDisk(context: ExtensionContext) {
 			actModeHuaweiCloudMaasModelInfo,
 			actModeBasetenModelId,
 			actModeBasetenModelInfo,
+			actModeSiliconFlowModelId,
+			actModeSiliconFlowModelInfo,
 		},
 		strictPlanModeEnabled: strictPlanModeEnabled ?? false,
 		isNewUser: isNewUser ?? true,
@@ -441,6 +454,7 @@ export async function resetGlobalState(controller: Controller) {
 		"nebiusApiKey",
 		"huggingFaceApiKey",
 		"huaweiCloudMaasApiKey",
+		"siliconFlowApiKey",
 	]
 	await Promise.all(secretKeys.map((key) => context.secrets.delete(key)))
 	await controller.cacheService.reInitialize()

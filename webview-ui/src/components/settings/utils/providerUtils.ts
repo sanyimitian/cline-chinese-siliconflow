@@ -54,6 +54,7 @@ import {
 	huaweiCloudMaasDefaultModelId,
 	basetenModels,
 	basetenDefaultModelId,
+	siliconFlowModels,
 } from "@shared/api"
 import { Mode } from "@shared/storage/types"
 
@@ -180,6 +181,22 @@ export function normalizeApiConfiguration(
 				selectedProvider: provider,
 				selectedModelId: openAiModelId || "",
 				selectedModelInfo: openAiModelInfo || openAiModelInfoSaneDefaults,
+			}
+		case "siliconflow":
+			const siliconFlowModelId =
+				currentMode === "plan"
+					? apiConfiguration?.planModeSiliconFlowModelId
+					: apiConfiguration?.actModeSiliconFlowModelId
+			const siliconFlowModelInfo =
+				currentMode === "plan"
+					? apiConfiguration?.planModeSiliconFlowModelInfo
+					: apiConfiguration?.actModeSiliconFlowModelInfo
+			const curatedSiliconFlowModelInfo =
+				siliconFlowModelId && siliconFlowModels[siliconFlowModelId as keyof typeof siliconFlowModels]
+			return {
+				selectedProvider: provider,
+				selectedModelId: siliconFlowModelId || "",
+				selectedModelInfo: siliconFlowModelInfo || curatedSiliconFlowModelInfo || openAiModelInfoSaneDefaults,
 			}
 		case "ollama":
 			const ollamaModelId =
@@ -333,6 +350,7 @@ export function getModeSpecificFields(apiConfiguration: ApiConfiguration | undef
 			basetenModelId: undefined,
 			huggingFaceModelId: undefined,
 			shengSuanYunModelId: undefined,
+			siliconFlowModelId: undefined,
 			huaweiCloudMaasModelId: undefined,
 
 			// Model info objects
@@ -345,6 +363,7 @@ export function getModeSpecificFields(apiConfiguration: ApiConfiguration | undef
 			huggingFaceModelInfo: undefined,
 			vsCodeLmModelSelector: undefined,
 			shengSuanYunModelInfo: undefined,
+			siliconFlowModelInfo: undefined,
 
 			// AWS Bedrock fields
 			awsBedrockCustomSelected: undefined,
@@ -380,6 +399,8 @@ export function getModeSpecificFields(apiConfiguration: ApiConfiguration | undef
 			mode === "plan" ? apiConfiguration.planModeHuggingFaceModelId : apiConfiguration.actModeHuggingFaceModelId,
 		shengSuanYunModelId:
 			mode === "plan" ? apiConfiguration.planModeShengSuanYunModelId : apiConfiguration.actModeShengSuanYunModelId,
+		siliconFlowModelId:
+			mode === "plan" ? apiConfiguration.planModeSiliconFlowModelId : apiConfiguration.actModeSiliconFlowModelId,
 		huaweiCloudMaasModelId:
 			mode === "plan" ? apiConfiguration.planModeHuaweiCloudMaasModelId : apiConfiguration.actModeHuaweiCloudMaasModelId,
 
@@ -398,6 +419,8 @@ export function getModeSpecificFields(apiConfiguration: ApiConfiguration | undef
 			mode === "plan" ? apiConfiguration.planModeVsCodeLmModelSelector : apiConfiguration.actModeVsCodeLmModelSelector,
 		shengSuanYunModelInfo:
 			mode === "plan" ? apiConfiguration.planModeShengSuanYunModelInfo : apiConfiguration.actModeShengSuanYunModelInfo,
+		siliconFlowModelInfo:
+			mode === "plan" ? apiConfiguration.planModeSiliconFlowModelInfo : apiConfiguration.actModeSiliconFlowModelInfo,
 
 		// AWS Bedrock fields
 		awsBedrockCustomSelected:
@@ -478,6 +501,12 @@ export async function syncModeConfigurations(
 			updates.actModeOpenAiModelId = sourceFields.openAiModelId
 			updates.planModeOpenAiModelInfo = sourceFields.openAiModelInfo
 			updates.actModeOpenAiModelInfo = sourceFields.openAiModelInfo
+			break
+		case "siliconflow":
+			updates.planModeSiliconFlowModelId = sourceFields.siliconFlowModelId
+			updates.actModeSiliconFlowModelId = sourceFields.siliconFlowModelId
+			updates.planModeSiliconFlowModelInfo = sourceFields.siliconFlowModelInfo
+			updates.actModeSiliconFlowModelInfo = sourceFields.siliconFlowModelInfo
 			break
 
 		case "ollama":

@@ -28,6 +28,7 @@ export type ApiProvider =
 	| "xai"
 	| "sambanova"
 	| "shengsuanyun"
+	| "siliconflow"
 	| "cerebras"
 	| "sapaicore"
 	| "groq"
@@ -96,6 +97,8 @@ export interface ApiHandlerOptions {
 	requestTimeoutMs?: number
 	shengSuanYunApiKey?: string
 	shengSuanYunToken?: string
+	siliconFlowApiKey?: string
+	siliconFlowBaseUrl?: string
 	sapAiCoreClientId?: string
 	sapAiCoreClientSecret?: string
 	sapAiResourceGroup?: string
@@ -131,6 +134,8 @@ export interface ApiHandlerOptions {
 	planModeHuggingFaceModelInfo?: ModelInfo
 	planModeShengSuanYunModelId?: string
 	planModeShengSuanYunModelInfo?: ShengSuanYunModelInfo
+	planModeSiliconFlowModelId?: string
+	planModeSiliconFlowModelInfo?: OpenAiCompatibleModelInfo
 
 	planModeHuaweiCloudMaasModelId?: string
 	planModeHuaweiCloudMaasModelInfo?: ModelInfo
@@ -163,6 +168,8 @@ export interface ApiHandlerOptions {
 	actModeHuggingFaceModelInfo?: ModelInfo
 	actModeShengSuanYunModelId?: string
 	actModeShengSuanYunModelInfo?: ShengSuanYunModelInfo
+	actModeSiliconFlowModelId?: string
+	actModeSiliconFlowModelInfo?: OpenAiCompatibleModelInfo
 	actModeHuaweiCloudMaasModelId?: string
 	actModeHuaweiCloudMaasModelInfo?: ModelInfo
 }
@@ -209,6 +216,8 @@ export interface OpenAiCompatibleModelInfo extends ModelInfo {
 	temperature?: number
 	isR1FormatRequired?: boolean
 }
+
+export const siliconFlowDefaultBaseUrl = "https://api.siliconflow.cn/v1"
 
 export const CLAUDE_SONNET_4_1M_SUFFIX = ":1m"
 export const CLAUDE_SONNET_4_1M_TIERS = [
@@ -3215,3 +3224,64 @@ export const basetenModels = {
 } as const satisfies Record<string, ModelInfo>
 export type BasetenModelId = keyof typeof basetenModels
 export const basetenDefaultModelId = "moonshotai/Kimi-K2-Instruct" satisfies BasetenModelId
+
+// SiliconFlow
+export const siliconFlowModels = {
+	"deepseek-ai/DeepSeek-V3.1-Terminus": {
+		contextWindow: 164_000,
+		supportsImages: false,
+		supportsPromptCache: false,
+		inputPrice: 0.27,
+		outputPrice: 1.0,
+		description:
+			"DeepSeek V3.1 Terminus brings hybrid thinking controls, smarter code/search agents, and a 164K context window tuned for production deployments on SiliconFlow.",
+	},
+	"moonshotai/Kimi-K2-Instruct-0905": {
+		contextWindow: 262_000,
+		supportsImages: false,
+		supportsPromptCache: false,
+		inputPrice: 0.4,
+		outputPrice: 2.0,
+		description:
+			"Kimi K2 Instruct 0905 is the latest Moonshot release with improved tool calling, front-end coding strength, and a 256K+ context for agentic workflows.",
+	},
+	"deepseek-ai/DeepSeek-R1": {
+		contextWindow: 164_000,
+		supportsImages: false,
+		supportsPromptCache: false,
+		inputPrice: 0.5,
+		outputPrice: 2.18,
+		isR1FormatRequired: true,
+		description:
+			"DeepSeek R1 0528 focuses on advanced reasoning with lower hallucinations, better function calling, and parity with premium proprietary reasoning models.",
+	},
+	"zai-org/GLM-4.6": {
+		contextWindow: 205_000,
+		supportsImages: false,
+		supportsPromptCache: false,
+		inputPrice: 0.5,
+		outputPrice: 1.9,
+		description:
+			"Zhipu AI's GLM 4.6 upgrades the GLM family with a 200K+ context window, stronger coding/reasoning skills, and optimized agent performance.",
+	},
+	"deepseek-ai/DeepSeek-V3": {
+		contextWindow: 164_000,
+		supportsImages: false,
+		supportsPromptCache: false,
+		inputPrice: 0.25,
+		outputPrice: 1.0,
+		description:
+			"DeepSeek V3 delivers a 671B MoE model with reinforced reasoning, RLHF-tuned tool use, and broad compatibility with OpenAI-style toolchains.",
+	},
+	"Qwen/Qwen3-Coder-480B-A35B-Instruct": {
+		contextWindow: 262_000,
+		supportsImages: false,
+		supportsPromptCache: false,
+		inputPrice: 0.25,
+		outputPrice: 1.0,
+		description:
+			"Qwen3 Coder 480B A35B Instruct is Alibaba's flagship agentic coding MoE with 262K context and repository-scale planning skills.",
+	},
+} as const satisfies Record<string, OpenAiCompatibleModelInfo>
+export type SiliconFlowModelId = keyof typeof siliconFlowModels
+export const siliconFlowDefaultModelId = "deepseek-ai/DeepSeek-V3.1-Terminus" satisfies SiliconFlowModelId

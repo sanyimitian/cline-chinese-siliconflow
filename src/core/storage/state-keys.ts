@@ -40,6 +40,7 @@ export type SecretKey =
 	| "nebiusApiKey"
 	| "sambanovaApiKey"
 	| "shengSuanYunApiKey"
+	| "siliconFlowApiKey"
 	| "cerebrasApiKey"
 	| "sapAiCoreClientId"
 	| "sapAiCoreClientSecret"
@@ -62,6 +63,7 @@ export type GlobalStateKey =
 	| "taskHistory"
 	| "requestyBaseUrl"
 	| "openAiBaseUrl"
+	| "siliconFlowBaseUrl"
 	| "openAiHeaders"
 	| "ollamaBaseUrl"
 	| "ollamaApiOptionsCtxNum"
@@ -138,6 +140,8 @@ export type GlobalStateKey =
 	| "planModeHuggingFaceModelInfo"
 	| "planModeShengSuanYunModelId"
 	| "planModeShengSuanYunModelInfo"
+	| "planModeSiliconFlowModelId"
+	| "planModeSiliconFlowModelInfo"
 	| "planModeHuaweiCloudMaasModelId"
 	| "planModeHuaweiCloudMaasModelInfo"
 	// Act mode configurations
@@ -169,6 +173,8 @@ export type GlobalStateKey =
 	| "actModeHuggingFaceModelInfo"
 	| "actModeShengSuanYunModelId"
 	| "actModeShengSuanYunModelInfo"
+	| "actModeSiliconFlowModelId"
+	| "actModeSiliconFlowModelInfo"
 	| "actModeHuaweiCloudMaasModelId"
 	| "actModeHuaweiCloudMaasModelInfo"
 
@@ -189,6 +195,7 @@ export interface GlobalState {
 	taskHistory: HistoryItem[]
 	requestyBaseUrl: string | undefined
 	openAiBaseUrl: string | undefined
+	siliconFlowBaseUrl: string | undefined
 	openAiHeaders: Record<string, string>
 	ollamaBaseUrl: string | undefined
 	ollamaApiOptionsCtxNum: string | undefined
@@ -261,6 +268,8 @@ export interface GlobalState {
 	planModeBasetenModelInfo: ModelInfo | undefined
 	planModeHuggingFaceModelId: string | undefined
 	planModeHuggingFaceModelInfo: ModelInfo | undefined
+	planModeSiliconFlowModelId: string | undefined
+	planModeSiliconFlowModelInfo: ModelInfo | undefined
 	planModeHuaweiCloudMaasModelId: string | undefined
 	planModeHuaweiCloudMaasModelInfo: ModelInfo | undefined
 	planModeShengSuanYunModelId: string | undefined
@@ -292,6 +301,8 @@ export interface GlobalState {
 	actModeBasetenModelInfo: ModelInfo | undefined
 	actModeHuggingFaceModelId: string | undefined
 	actModeHuggingFaceModelInfo: ModelInfo | undefined
+	actModeSiliconFlowModelId: string | undefined
+	actModeSiliconFlowModelInfo: ModelInfo | undefined
 	actModeHuaweiCloudMaasModelId: string | undefined
 	actModeHuaweiCloudMaasModelInfo: ModelInfo | undefined
 	actModeShengSuanYunModelId: string | undefined
@@ -333,6 +344,7 @@ export interface Secrets {
 	huaweiCloudMaasApiKey: string | undefined
 	basetenApiKey: string | undefined
 	shengSuanYunApiKey: string | undefined
+	siliconFlowApiKey: string | undefined
 }
 
 export interface LocalState {

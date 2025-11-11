@@ -202,6 +202,7 @@ export class CacheService {
 			vertexProjectId,
 			vertexRegion,
 			openAiBaseUrl,
+			siliconFlowBaseUrl,
 			openAiApiKey,
 			openAiHeaders,
 			ollamaBaseUrl,
@@ -230,6 +231,7 @@ export class CacheService {
 			asksageApiUrl,
 			xaiApiKey,
 			clineAccountId,
+			siliconFlowApiKey,
 			sambanovaApiKey,
 			cerebrasApiKey,
 			groqApiKey,
@@ -282,6 +284,8 @@ export class CacheService {
 			planModeHuaweiCloudMaasModelInfo,
 			planModeShengSuanYunModelId,
 			planModeShengSuanYunModelInfo,
+			planModeSiliconFlowModelId,
+			planModeSiliconFlowModelInfo,
 			// Act mode configurations
 			actModeApiProvider,
 			actModeApiModelId,
@@ -313,6 +317,8 @@ export class CacheService {
 			actModeHuaweiCloudMaasModelInfo,
 			actModeShengSuanYunModelId,
 			actModeShengSuanYunModelInfo,
+			actModeSiliconFlowModelId,
+			actModeSiliconFlowModelInfo,
 		} = apiConfiguration
 
 		// Batch update global state keys
@@ -348,6 +354,8 @@ export class CacheService {
 			planModeHuaweiCloudMaasModelInfo,
 			planModeShengSuanYunModelId,
 			planModeShengSuanYunModelInfo,
+			planModeSiliconFlowModelId,
+			planModeSiliconFlowModelInfo,
 
 			// Act mode configuration updates
 			actModeApiProvider,
@@ -380,6 +388,8 @@ export class CacheService {
 			actModeHuaweiCloudMaasModelInfo,
 			actModeShengSuanYunModelId,
 			actModeShengSuanYunModelInfo,
+			actModeSiliconFlowModelId,
+			actModeSiliconFlowModelInfo,
 
 			// Global state updates
 			awsRegion,
@@ -393,6 +403,7 @@ export class CacheService {
 			vertexRegion,
 			requestyBaseUrl,
 			openAiBaseUrl,
+			siliconFlowBaseUrl,
 			openAiHeaders,
 			ollamaBaseUrl,
 			ollamaApiOptionsCtxNum,
@@ -451,6 +462,7 @@ export class CacheService {
 			huggingFaceApiKey,
 			huaweiCloudMaasApiKey,
 			shengSuanYunApiKey,
+			siliconFlowApiKey,
 		})
 	}
 
@@ -627,6 +639,7 @@ export class CacheService {
 			vertexProjectId,
 			vertexRegion,
 			openAiBaseUrl,
+			siliconFlowBaseUrl,
 			openAiApiKey,
 			openAiHeaders,
 			ollamaBaseUrl,
@@ -655,6 +668,7 @@ export class CacheService {
 			asksageApiUrl,
 			xaiApiKey,
 			clineAccountId,
+			siliconFlowApiKey,
 			sambanovaApiKey,
 			cerebrasApiKey,
 			groqApiKey,
@@ -708,6 +722,8 @@ export class CacheService {
 			planModeHuaweiCloudMaasModelInfo,
 			planModeShengSuanYunModelId,
 			planModeShengSuanYunModelInfo,
+			planModeSiliconFlowModelId,
+			planModeSiliconFlowModelInfo,
 			// Act mode configurations
 			actModeApiProvider,
 			actModeApiModelId,
@@ -739,6 +755,8 @@ export class CacheService {
 			actModeHuaweiCloudMaasModelInfo,
 			actModeShengSuanYunModelId,
 			actModeShengSuanYunModelInfo,
+			actModeSiliconFlowModelId,
+			actModeSiliconFlowModelInfo,
 		} = state.apiConfiguration || {}
 
 		// Directly populate global state cache without triggering persistence
@@ -802,6 +820,8 @@ export class CacheService {
 			planModeHuaweiCloudMaasModelInfo,
 			planModeShengSuanYunModelId,
 			planModeShengSuanYunModelInfo,
+			planModeSiliconFlowModelId,
+			planModeSiliconFlowModelInfo,
 
 			// Act mode configuration updates
 			actModeApiProvider,
@@ -834,6 +854,8 @@ export class CacheService {
 			actModeHuaweiCloudMaasModelInfo,
 			actModeShengSuanYunModelId,
 			actModeShengSuanYunModelInfo,
+			actModeSiliconFlowModelId,
+			actModeSiliconFlowModelInfo,
 
 			// API configuration global state updates
 			awsRegion,
@@ -848,6 +870,7 @@ export class CacheService {
 			vertexRegion,
 			requestyBaseUrl,
 			openAiBaseUrl,
+			siliconFlowBaseUrl,
 			openAiHeaders,
 			ollamaBaseUrl,
 			ollamaApiOptionsCtxNum,
@@ -910,6 +933,7 @@ export class CacheService {
 			huggingFaceApiKey,
 			huaweiCloudMaasApiKey,
 			shengSuanYunApiKey,
+			siliconFlowApiKey,
 		} satisfies Secrets
 
 		// Populate secrets cache directly
@@ -964,6 +988,7 @@ export class CacheService {
 			huggingFaceApiKey: this.secretsCache["huggingFaceApiKey"],
 			huaweiCloudMaasApiKey: this.secretsCache["huaweiCloudMaasApiKey"],
 			shengSuanYunApiKey: this.secretsCache["shengSuanYunApiKey"],
+			siliconFlowApiKey: this.secretsCache["siliconFlowApiKey"],
 
 			// Global state
 			awsRegion: this.globalStateCache["awsRegion"],
@@ -977,6 +1002,7 @@ export class CacheService {
 			vertexRegion: this.globalStateCache["vertexRegion"],
 			requestyBaseUrl: this.globalStateCache["requestyBaseUrl"],
 			openAiBaseUrl: this.globalStateCache["openAiBaseUrl"],
+			siliconFlowBaseUrl: this.globalStateCache["siliconFlowBaseUrl"],
 			openAiHeaders: this.globalStateCache["openAiHeaders"] || {},
 			ollamaBaseUrl: this.globalStateCache["ollamaBaseUrl"],
 			ollamaApiOptionsCtxNum: this.globalStateCache["ollamaApiOptionsCtxNum"],
@@ -1031,6 +1057,8 @@ export class CacheService {
 			planModeHuaweiCloudMaasModelInfo: this.globalStateCache["planModeHuaweiCloudMaasModelInfo"],
 			planModeShengSuanYunModelId: this.globalStateCache["planModeShengSuanYunModelId"],
 			planModeShengSuanYunModelInfo: this.globalStateCache["planModeShengSuanYunModelInfo"],
+			planModeSiliconFlowModelId: this.globalStateCache["planModeSiliconFlowModelId"],
+			planModeSiliconFlowModelInfo: this.globalStateCache["planModeSiliconFlowModelInfo"],
 
 			// Act mode configurations
 			actModeApiProvider: this.globalStateCache["actModeApiProvider"],
@@ -1063,6 +1091,8 @@ export class CacheService {
 			actModeHuaweiCloudMaasModelInfo: this.globalStateCache["actModeHuaweiCloudMaasModelInfo"],
 			actModeShengSuanYunModelId: this.globalStateCache["actModeShengSuanYunModelId"],
 			actModeShengSuanYunModelInfo: this.globalStateCache["actModeShengSuanYunModelInfo"],
+			actModeSiliconFlowModelId: this.globalStateCache["actModeSiliconFlowModelId"],
+			actModeSiliconFlowModelInfo: this.globalStateCache["actModeSiliconFlowModelInfo"],
 		}
 	}
 }

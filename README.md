@@ -138,3 +138,11 @@ Discord 频道：https://discord.gg/fhj9hqy89t
 > 注：本项目是个人维护的汉化版本，与原版 Cline 团队无关。如果您喜欢这个项目，也请给原版 [Cline](https://github.com/cline/cline) 一个 star ⭐️
 
 
+npm install
+cd webview-ui
+export ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/
+export ELECTRON_CUSTOM_DIR=23.3.13
+npm install
+cd ../
+npm run package
+npx vsce package --allow-package-secrets sendgrid

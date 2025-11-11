@@ -13,6 +13,7 @@ export function validateApiConfiguration(currentMode: Mode, apiConfiguration?: A
 			ollamaModelId,
 			lmStudioModelId,
 			vsCodeLmModelSelector,
+			siliconFlowModelId,
 		} = getModeSpecificFields(apiConfiguration, currentMode)
 
 		switch (apiProvider) {
@@ -84,6 +85,11 @@ export function validateApiConfiguration(currentMode: Mode, apiConfiguration?: A
 			case "requesty":
 				if (!apiConfiguration.requestyApiKey) {
 					return "You must provide a valid API key or choose a different provider."
+				}
+				break
+			case "siliconflow":
+				if (!apiConfiguration.siliconFlowApiKey || !apiConfiguration.siliconFlowBaseUrl || !siliconFlowModelId) {
+					return "您必须提供一个有效的基础 URL、API 密钥和模型 ID。"
 				}
 				break
 			case "fireworks":

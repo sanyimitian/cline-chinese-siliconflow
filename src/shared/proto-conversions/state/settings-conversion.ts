@@ -67,6 +67,8 @@ export function convertApiConfigurationToProtoApiConfiguration(config: ApiConfig
 		sapAiResourceGroup: config.sapAiResourceGroup,
 		sapAiCoreTokenUrl: config.sapAiCoreTokenUrl,
 		sapAiCoreBaseUrl: config.sapAiCoreBaseUrl,
+		siliconFlowApiKey: config.siliconFlowApiKey,
+		siliconFlowBaseUrl: config.siliconFlowBaseUrl,
 
 		// Plan mode configurations
 		planModeApiProvider: config.planModeApiProvider,
@@ -86,6 +88,10 @@ export function convertApiConfigurationToProtoApiConfiguration(config: ApiConfig
 			: undefined,
 		planModeOpenaiModelId: config.planModeOpenAiModelId,
 		planModeOpenaiModelInfo: config.planModeOpenAiModelInfo ? JSON.stringify(config.planModeOpenAiModelInfo) : undefined,
+		planModeSiliconFlowModelId: config.planModeSiliconFlowModelId,
+		planModeSiliconFlowModelInfo: config.planModeSiliconFlowModelInfo
+			? JSON.stringify(config.planModeSiliconFlowModelInfo)
+			: undefined,
 		planModeOllamaModelId: config.planModeOllamaModelId,
 		planModeLmStudioModelId: config.planModeLmStudioModelId,
 		planModeLiteLlmModelId: config.planModeLiteLlmModelId,
@@ -115,6 +121,10 @@ export function convertApiConfigurationToProtoApiConfiguration(config: ApiConfig
 			: undefined,
 		actModeOpenaiModelId: config.actModeOpenAiModelId,
 		actModeOpenaiModelInfo: config.actModeOpenAiModelInfo ? JSON.stringify(config.actModeOpenAiModelInfo) : undefined,
+		actModeSiliconFlowModelId: config.actModeSiliconFlowModelId,
+		actModeSiliconFlowModelInfo: config.actModeSiliconFlowModelInfo
+			? JSON.stringify(config.actModeSiliconFlowModelInfo)
+			: undefined,
 		actModeOllamaModelId: config.actModeOllamaModelId,
 		actModeLmStudioModelId: config.actModeLmStudioModelId,
 		actModeLiteLlmModelId: config.actModeLiteLlmModelId,
@@ -247,6 +257,10 @@ export function convertProtoApiConfigurationToApiConfiguration(protoConfig: Prot
 		// ShengSuanYun specific fields
 		shengSuanYunApiKey: protoConfig.shengsuanyunApiKey,
 		shengSuanYunToken: protoConfig.shengsuanyunToken,
+		siliconFlowApiKey: protoConfig.siliconFlowApiKey,
+		siliconFlowBaseUrl: protoConfig.siliconFlowBaseUrl,
+		planModeSiliconFlowModelId: protoConfig.planModeSiliconFlowModelId,
+		actModeSiliconFlowModelId: protoConfig.actModeSiliconFlowModelId,
 	}
 
 	// Handle complex JSON objects
@@ -269,6 +283,9 @@ export function convertProtoApiConfigurationToApiConfiguration(protoConfig: Prot
 		if (protoConfig.planModeOpenaiModelInfo) {
 			config.planModeOpenAiModelInfo = JSON.parse(protoConfig.planModeOpenaiModelInfo)
 		}
+		if (protoConfig.planModeSiliconFlowModelInfo) {
+			config.planModeSiliconFlowModelInfo = JSON.parse(protoConfig.planModeSiliconFlowModelInfo)
+		}
 		if (protoConfig.planModeLiteLlmModelInfo) {
 			config.planModeLiteLlmModelInfo = JSON.parse(protoConfig.planModeLiteLlmModelInfo)
 		}
@@ -283,6 +300,9 @@ export function convertProtoApiConfigurationToApiConfiguration(protoConfig: Prot
 		}
 		if (protoConfig.actModeOpenaiModelInfo) {
 			config.actModeOpenAiModelInfo = JSON.parse(protoConfig.actModeOpenaiModelInfo)
+		}
+		if (protoConfig.actModeSiliconFlowModelInfo) {
+			config.actModeSiliconFlowModelInfo = JSON.parse(protoConfig.actModeSiliconFlowModelInfo)
 		}
 		if (protoConfig.actModeLiteLlmModelInfo) {
 			config.actModeLiteLlmModelInfo = JSON.parse(protoConfig.actModeLiteLlmModelInfo)

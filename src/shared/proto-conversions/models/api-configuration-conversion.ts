@@ -290,6 +290,8 @@ function convertApiProviderToProto(provider: string | undefined): ProtoApiProvid
 			return ProtoApiProvider.CLAUDE_CODE
 		case "shengsuanyun":
 			return ProtoApiProvider.SHENG_SUAN_YUN
+		case "siliconflow":
+			return ProtoApiProvider.SILICONFLOW
 		case "huawei-cloud-maas":
 			return ProtoApiProvider.HUAWEI_CLOUD_MAAS
 		default:
@@ -362,6 +364,8 @@ function convertProtoToApiProvider(provider: ProtoApiProvider): ApiProvider {
 			return "claude-code"
 		case ProtoApiProvider.SHENG_SUAN_YUN:
 			return "shengsuanyun"
+		case ProtoApiProvider.SILICONFLOW:
+			return "siliconflow"
 		case ProtoApiProvider.HUAWEI_CLOUD_MAAS:
 			return "huawei-cloud-maas"
 		default:
@@ -429,6 +433,8 @@ export function convertApiConfigurationToProto(config: ApiConfiguration): ProtoA
 		cerebrasApiKey: config.cerebrasApiKey,
 		groqApiKey: config.groqApiKey,
 		basetenApiKey: config.basetenApiKey,
+		siliconFlowApiKey: config.siliconFlowApiKey,
+		siliconFlowBaseUrl: config.siliconFlowBaseUrl,
 		requestTimeoutMs: config.requestTimeoutMs,
 		sapAiCoreClientId: config.sapAiCoreClientId,
 		sapAiCoreClientSecret: config.sapAiCoreClientSecret,
@@ -451,6 +457,8 @@ export function convertApiConfigurationToProto(config: ApiConfiguration): ProtoA
 		planModeOpenRouterModelInfo: convertModelInfoToProtoOpenRouter(config.planModeOpenRouterModelInfo),
 		planModeOpenAiModelId: config.planModeOpenAiModelId,
 		planModeOpenAiModelInfo: convertOpenAiCompatibleModelInfoToProto(config.planModeOpenAiModelInfo),
+		planModeSiliconFlowModelId: config.planModeSiliconFlowModelId,
+		planModeSiliconFlowModelInfo: convertOpenAiCompatibleModelInfoToProto(config.planModeSiliconFlowModelInfo),
 		planModeOllamaModelId: config.planModeOllamaModelId,
 		planModeLmStudioModelId: config.planModeLmStudioModelId,
 		planModeLiteLlmModelId: config.planModeLiteLlmModelId,
@@ -483,6 +491,8 @@ export function convertApiConfigurationToProto(config: ApiConfiguration): ProtoA
 		actModeOpenRouterModelInfo: convertModelInfoToProtoOpenRouter(config.actModeOpenRouterModelInfo),
 		actModeOpenAiModelId: config.actModeOpenAiModelId,
 		actModeOpenAiModelInfo: convertOpenAiCompatibleModelInfoToProto(config.actModeOpenAiModelInfo),
+		actModeSiliconFlowModelId: config.actModeSiliconFlowModelId,
+		actModeSiliconFlowModelInfo: convertOpenAiCompatibleModelInfoToProto(config.actModeSiliconFlowModelInfo),
 		actModeOllamaModelId: config.actModeOllamaModelId,
 		actModeLmStudioModelId: config.actModeLmStudioModelId,
 		actModeLiteLlmModelId: config.actModeLiteLlmModelId,
@@ -568,6 +578,8 @@ export function convertProtoToApiConfiguration(protoConfig: ProtoApiConfiguratio
 		cerebrasApiKey: protoConfig.cerebrasApiKey,
 		groqApiKey: protoConfig.groqApiKey,
 		basetenApiKey: protoConfig.basetenApiKey,
+		siliconFlowApiKey: protoConfig.siliconFlowApiKey,
+		siliconFlowBaseUrl: protoConfig.siliconFlowBaseUrl,
 		requestTimeoutMs: protoConfig.requestTimeoutMs,
 		sapAiCoreClientId: protoConfig.sapAiCoreClientId,
 		sapAiCoreClientSecret: protoConfig.sapAiCoreClientSecret,
@@ -593,6 +605,8 @@ export function convertProtoToApiConfiguration(protoConfig: ProtoApiConfiguratio
 		planModeOpenRouterModelInfo: convertProtoToModelInfo(protoConfig.planModeOpenRouterModelInfo),
 		planModeOpenAiModelId: protoConfig.planModeOpenAiModelId,
 		planModeOpenAiModelInfo: convertProtoToOpenAiCompatibleModelInfo(protoConfig.planModeOpenAiModelInfo),
+		planModeSiliconFlowModelId: protoConfig.planModeSiliconFlowModelId,
+		planModeSiliconFlowModelInfo: convertProtoToOpenAiCompatibleModelInfo(protoConfig.planModeSiliconFlowModelInfo),
 		planModeOllamaModelId: protoConfig.planModeOllamaModelId,
 		planModeLmStudioModelId: protoConfig.planModeLmStudioModelId,
 		planModeLiteLlmModelId: protoConfig.planModeLiteLlmModelId,
@@ -626,6 +640,8 @@ export function convertProtoToApiConfiguration(protoConfig: ProtoApiConfiguratio
 		actModeOpenRouterModelInfo: convertProtoToModelInfo(protoConfig.actModeOpenRouterModelInfo),
 		actModeOpenAiModelId: protoConfig.actModeOpenAiModelId,
 		actModeOpenAiModelInfo: convertProtoToOpenAiCompatibleModelInfo(protoConfig.actModeOpenAiModelInfo),
+		actModeSiliconFlowModelId: protoConfig.actModeSiliconFlowModelId,
+		actModeSiliconFlowModelInfo: convertProtoToOpenAiCompatibleModelInfo(protoConfig.actModeSiliconFlowModelInfo),
 		actModeOllamaModelId: protoConfig.actModeOllamaModelId,
 		actModeLmStudioModelId: protoConfig.actModeLmStudioModelId,
 		actModeLiteLlmModelId: protoConfig.actModeLiteLlmModelId,
